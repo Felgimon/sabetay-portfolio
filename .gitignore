@@ -17,3 +17,8 @@ crash.log
 
 # Configuración local de vista previa
 .claude/
+
+# Astro
+node_modules/
+dist/
+.astro/

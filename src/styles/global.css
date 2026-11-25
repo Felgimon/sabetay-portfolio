@@ -1,0 +1,161 @@
+/* Sabetay, Lola · portfolio
+   Regla de la casa: todo tamaño de texto, margen, botón e interlineado termina en número impar.
+   Dos tipografías: Grenze Gotisch para títulos y EB Garamond para leer. */
+
+:root {
+  --noche: #0B0B0F;          /* Midnight Black */
+  --amatista: #1C101A;       /* Pantone 7449 C Deep Amethyst */
+  --infierno: #4E0000;       /* Pantone 4975 C Red Inferno */
+  --dalia: #7D2027;          /* Pantone 19 1555 TCX Red Dahlia */
+  --carmesi: #8B0000;        /* Crimson Red */
+  --sangre: #B3202B;
+  --purpura: #4B0082;        /* Royal Purple */
+  --zafiro: #0F1C3F;         /* Deep Sapphire Blue */
+  --plata: #C0C0C0;          /* Antique Silver */
+  --plata-clara: #E7E4DF;
+  --plata-oscura: #A8A3A0;
+  --pergamino: #E3D6BA;
+  --tinta: #2A1A14;
+  --frio: #C9D2DD;
+
+  --titulo: 'Grenze Gotisch', 'Old English Text MT', serif;
+  --texto: 'EB Garamond', Garamond, Georgia, serif;
+
+  --lateral: 21px;
+
+  /* papeles y etiquetas del moodboard, compartidos por varios componentes */
+  --etiqueta-ficha: url('../assets/deco/etiqueta-ficha.webp');
+  --etiqueta-marco: url('../assets/deco/etiqueta-marco.webp');
+  --etiqueta-grande: url('../assets/deco/etiqueta-grande.webp');
+  --etiqueta-larga: url('../assets/deco/etiqueta-larga.webp');
+  --etiqueta-placa: url('../assets/deco/etiqueta-placa.webp');
+  --papel: url('../assets/deco/papel.jpg');
+  --papel-solapa: url('../assets/deco/papel-solapa.jpg');
+  --grano: url('../assets/deco/grano.png');
+}
+
+@media (width >= 761px) { :root { --lateral: 41px; } }
+@media (width >= 1101px) { :root { --lateral: 67px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--noche);
+  color: var(--plata);
+  font: 450 19px/31px var(--texto);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+@media (width >= 1101px) { body { font-size: 21px; line-height: 33px; } }
+
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, figure, blockquote { margin: 0; }
+ol, ul { list-style: none; margin: 0; padding: 0; }
+button { font: inherit; color: inherit; }
+
+::selection { background: var(--carmesi); color: var(--plata-clara); }
+
+a {
+  color: inherit;
+  text-decoration: underline 1px rgb(179 32 43 / .71);
+  text-underline-offset: 5px;
+  transition: text-decoration-color .3s, color .3s;
+}
+a:hover { text-decoration-color: var(--sangre); color: var(--plata-clara); }
+
+:focus-visible { outline: 3px solid var(--plata); outline-offset: 5px; }
+
+.visualmente-oculto {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+.saltar {
+  position: fixed; left: 21px; top: -101px; z-index: 90;
+  padding: 11px 27px; background: var(--pergamino); color: var(--tinta);
+  font: 600 17px/23px var(--texto);
+}
+.saltar:focus { top: 21px; }
+
+.envoltura { max-width: 1201px; margin-inline: auto; padding-inline: var(--lateral); }
+
+/* Grano de película sobre todo el sitio */
+.grano {
+  position: fixed; inset: -151px; z-index: 70; pointer-events: none;
+  background: var(--grano);
+  opacity: .09;
+  animation: grano .9s steps(5) infinite;
+}
+@keyframes grano {
+  0% { translate: 0 0; } 20% { translate: -41px 23px; } 40% { translate: 17px -53px; }
+  60% { translate: 61px 11px; } 80% { translate: -23px 47px; } 100% { translate: 0 0; }
+}
+
+/* Encabezados de sección (componente Encabezado) */
+.encabezado { position: relative; z-index: 2; }
+
+.numeral {
+  display: grid; place-items: center;
+  width: 97px; height: 67px; margin-bottom: 21px;
+  padding-top: 3px;
+  background: var(--etiqueta-marco) center / 100% 100% no-repeat;
+  color: var(--tinta);
+  font: 700 27px/27px var(--texto);
+  letter-spacing: 1px;
+}
+
+.titulo {
+  font: 700 73px/75px var(--titulo);
+  color: var(--plata-clara);
+  text-wrap: balance;
+}
+@media (width >= 761px) { .titulo { font-size: 109px; line-height: 107px; } }
+@media (width >= 1101px) { .titulo { font-size: 143px; line-height: 139px; } }
+
+.bajada {
+  margin-top: 17px;
+  font: 500 17px/27px var(--texto);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 3px;
+  color: var(--plata-oscura);
+  text-wrap: balance;
+}
+@media (width >= 1101px) { .bajada { font-size: 19px; line-height: 29px; } }
+
+.entrada {
+  max-width: 23ch;
+  font: italic 500 27px/39px var(--texto);
+  color: var(--plata-clara);
+  text-wrap: pretty;
+}
+@media (width >= 1101px) { .entrada { font-size: 35px; line-height: 47px; } }
+
+.subtitulo {
+  font: 700 47px/51px var(--titulo);
+  color: var(--plata-clara);
+}
+@media (width >= 1101px) { .subtitulo { font-size: 63px; line-height: 65px; } }
+
+.nota-margen {
+  font: 600 29px/33px var(--titulo);
+  color: var(--sangre);
+  rotate: -5deg;
+}
+
+/* ───────────── Accesibilidad ───────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .grano { display: none; }
+}
+
+@media print {
+  .grano, .marcapaginas { display: none; }
+}

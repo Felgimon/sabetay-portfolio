@@ -1,0 +1,302 @@
+---
+// Portada: nave oscura con el vitral rojo, el nombre y el sello de lacre que se rompe para entrar.
+import { Image } from 'astro:assets';
+import vitral from '../assets/deco/vitral.svg';
+import vitralForma from '../assets/deco/vitral-forma.svg';
+import lanceta from '../assets/deco/lanceta.svg';
+import sello from '../assets/deco/sello.webp';
+import bodegon from '../assets/bodegon.png';
+---
+
+<header class="portada" id="portada" style={`--sello:url("${sello.src}");--vitral-forma:url("${vitralForma.src}")`}>
+  <div class="escena">
+    <div class="nave" aria-hidden="true">
+      <img class="lanceta" src={lanceta.src} alt="" />
+      <div class="ventanal">
+        <img class="ventanal__halo" src={vitral.src} alt="" />
+        <img class="ventanal__vidrio" src={vitral.src} alt="" />
+        <span class="ventanal__nube"></span>
+      </div>
+      <span class="rayos"></span>
+      <span class="charco"></span>
+      <span class="vela-cursor"></span>
+    </div>
+
+    <h1 class="nombre">
+      <span class="nombre__apellido">Sabetay,</span>
+      <span class="nombre__nombre">Lola</span>
+    </h1>
+
+    <div class="umbral">
+      <button class="sello" type="button" aria-describedby="sello-ayuda">
+        <span class="sello__mitad sello__mitad--a" aria-hidden="true"></span>
+        <span class="sello__mitad sello__mitad--b" aria-hidden="true"></span>
+        <span class="visualmente-oculto">Romper el sello y entrar</span>
+      </button>
+      <p class="sello__ayuda" id="sello-ayuda">Rompé el sello para entrar</p>
+    </div>
+
+    <div class="bodegon">
+      <Image
+        src={bodegon}
+        widths={[359, 541, 718]}
+        sizes="(width >= 1101px) 541px, (width >= 761px) 401px, 301px"
+        alt="Candelabro con tres velas negras encendidas detrás de una pila de libros antiguos, y un cuervo posado sobre una calavera"
+        loading="eager"
+      />
+      <span class="llama llama--1" aria-hidden="true"></span>
+      <span class="llama llama--2" aria-hidden="true"></span>
+      <span class="llama llama--3" aria-hidden="true"></span>
+    </div>
+  </div>
+</header>
+
+<script>
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // el sello se parte y se entra al sitio
+  const sello = document.querySelector<HTMLButtonElement>('.sello')!;
+  sello.addEventListener('click', () => {
+    if (sello.classList.contains('roto')) return;
+    sello.classList.add('roto');
+    const entrar = () => document.querySelector('main')!.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth' });
+    setTimeout(entrar, quieto ? 0 : 650);
+    setTimeout(() => sello.classList.remove('roto'), 3100);
+  });
+
+  // una vela que sigue al cursor por la nave
+  const escena = document.querySelector<HTMLElement>('.escena')!;
+  escena.addEventListener('pointermove', (e) => {
+    escena.style.setProperty('--x', `${e.clientX}px`);
+    escena.style.setProperty('--y', `${e.clientY}px`);
+  });
+</script>
+
+<style>
+  .portada { position: relative; height: 100vh; height: 100svh; }
+
+  .escena {
+    position: sticky; top: 0;
+    height: 100vh; height: 100svh;
+    overflow: clip;
+    background: radial-gradient(ellipse 71% 61% at 50% 43%, #1d0407 0%, #0b0b0f 61%, #050506 100%);
+  }
+
+  .nave { position: absolute; inset: 0; }
+  .nave::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 27%;
+    background: linear-gradient(transparent, var(--noche));
+  }
+
+  .ventanal {
+    position: absolute; left: 50%; top: 9svh;
+    height: 79svh; aspect-ratio: 1 / 2;
+    translate: -50% 0;
+    transform-origin: 50% 47%;
+  }
+  .ventanal img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ventanal__halo { filter: blur(41px) saturate(1.3); opacity: .67; transform: scale(1.11); }
+  .ventanal__vidrio { filter: drop-shadow(0 0 27px rgb(190 30 40 / .41)); }
+  .ventanal__nube {
+    position: absolute; inset: 0;
+    mask: var(--vitral-forma) center / 100% 100% no-repeat;
+    background: linear-gradient(105deg, transparent 33%, rgb(255 150 110 / .29) 47%, transparent 61%) 0 0 / 301% 100%;
+    mix-blend-mode: screen;
+    animation: nube 19s ease-in-out infinite alternate;
+  }
+  @keyframes nube { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+  .lanceta {
+    position: absolute; bottom: 7svh; left: calc(50% - 47svh);
+    height: 57svh; width: auto;
+    opacity: .47;
+    filter: brightness(.71);
+    display: none;
+  }
+  @media (width >= 761px) { .lanceta { display: block; } }
+
+  .rayos {
+    position: absolute; left: 50%; top: 43svh;
+    width: 121svh; height: 67svh;
+    translate: -50% 0;
+    background: conic-gradient(from 151deg at 50% 0%,
+      transparent 0deg, rgb(200 40 45 / .11) 7deg, transparent 15deg,
+      rgb(200 40 45 / .07) 23deg, transparent 31deg, rgb(200 40 45 / .09) 39deg, transparent 51deg);
+    filter: blur(11px);
+    mix-blend-mode: screen;
+    animation: respirar 9s ease-in-out infinite;
+  }
+  @keyframes respirar { 50% { opacity: .61; } }
+
+  .charco {
+    position: absolute; left: 50%; bottom: -13svh;
+    width: 111svh; height: 33svh;
+    translate: -50% 0;
+    background: radial-gradient(closest-side, rgb(139 0 0 / .51), transparent);
+    filter: blur(17px);
+  }
+
+  .vela-cursor {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle 301px at var(--x, 79%) var(--y, 63%), rgb(255 170 95 / .15), transparent 71%);
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+
+  /* Nombre: Sabetay primero y protagonista, Lola debajo */
+  .nombre {
+    position: absolute; z-index: 3;
+    left: 50%; top: 9svh;
+    translate: -50% 0;
+    display: grid; justify-items: end;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  .nombre span {
+    background: linear-gradient(175deg, #f6f4f0 9%, #c0c0c0 41%, #8a8583 59%, #ebe8e3 77%, #a9a5a2 93%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 23px rgb(0 0 0 / .93)) drop-shadow(0 3px 5px rgb(0 0 0 / .71));
+  }
+  .nombre__apellido {
+    font: 700 97px/91px var(--titulo);
+    animation: aparecer 2.3s cubic-bezier(.2, .7, .2, 1) both;
+  }
+  .nombre__nombre {
+    margin-top: -3px;
+    font: 700 59px/57px var(--titulo);
+    animation: aparecer 2.3s .5s cubic-bezier(.2, .7, .2, 1) both;
+  }
+  @media (width >= 761px) {
+    .nombre__apellido { font-size: 167px; line-height: 151px; }
+    .nombre__nombre { font-size: 89px; line-height: 83px; }
+  }
+  @media (width >= 1101px) {
+    .nombre { top: 7svh; }
+    .nombre__apellido { font-size: 211px; line-height: 191px; }
+    .nombre__nombre { font-size: 107px; line-height: 101px; }
+  }
+  @keyframes aparecer { from { opacity: 0; filter: blur(11px); translate: 0 13px; } }
+
+  .umbral {
+    position: absolute; z-index: 4;
+    left: 50%; top: 59svh;
+    translate: -50% -50%;
+    display: grid; justify-items: center; gap: 19px;
+  }
+
+  .sello {
+    position: relative;
+    width: 141px; height: 141px;
+    padding: 0; border: 0; border-radius: 50%;
+    background: none;
+    cursor: pointer;
+    filter: drop-shadow(0 13px 17px rgb(0 0 0 / .81));
+    animation: latido 1.9s ease-in-out infinite;
+    transition: filter .4s;
+  }
+  @media (width >= 761px) { .sello { width: 171px; height: 171px; } }
+  .sello::before {
+    content: ''; position: absolute; inset: -41%; z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(6 2 3 / .95) 51%, rgb(6 2 3 / .71) 69%, transparent);
+    transition: opacity .6s;
+  }
+  .sello.roto::before { opacity: 0; }
+  .sello:hover { filter: drop-shadow(0 13px 17px rgb(0 0 0 / .81)) drop-shadow(0 0 27px rgb(190 30 40 / .51)) brightness(1.09); }
+  .sello:focus-visible { outline-offset: 9px; }
+
+  .sello__mitad {
+    position: absolute; inset: 0;
+    background: var(--sello) center / contain no-repeat;
+  }
+  .sello__mitad--a { clip-path: polygon(0 0, 53% 0, 47% 19%, 57% 37%, 45% 55%, 55% 73%, 47% 100%, 0 100%); }
+  .sello__mitad--b { clip-path: polygon(53% 0, 100% 0, 100% 100%, 47% 100%, 55% 73%, 45% 55%, 57% 37%, 47% 19%); }
+
+  /* el sello late como un corazón */
+  @keyframes latido {
+    0%, 100% { scale: 1; } 9% { scale: 1.043; } 19% { scale: 1; } 29% { scale: 1.027; } 41% { scale: 1; }
+  }
+
+  .sello.roto { animation: none; }
+  .sello.roto .sello__mitad--a { animation: caer-a 1.1s cubic-bezier(.55, 0, .9, .45) forwards; }
+  .sello.roto .sello__mitad--b { animation: caer-b 1.1s .07s cubic-bezier(.55, 0, .9, .45) forwards; }
+  @keyframes caer-a {
+    0% { transform: none; } 15% { transform: translate(-9px, -5px) rotate(-7deg); }
+    100% { transform: translate(-71px, 61vh) rotate(-41deg); opacity: 0; }
+  }
+  @keyframes caer-b {
+    0% { transform: none; } 15% { transform: translate(9px, -3px) rotate(5deg); }
+    100% { transform: translate(77px, 63vh) rotate(37deg); opacity: 0; }
+  }
+
+  .sello__ayuda {
+    font: italic 500 19px/25px var(--texto);
+    color: var(--plata-clara);
+    text-shadow: 0 0 9px #000, 0 0 13px #000;
+    animation: aparecer 2.3s 1.3s both;
+  }
+
+  .bodegon {
+    position: absolute; z-index: 2;
+    right: -13vw; bottom: -1svh;
+    height: 39svh; aspect-ratio: 718 / 965;
+  }
+  @media (width >= 761px) { .bodegon { right: -3vw; height: 53svh; } }
+  @media (width >= 1101px) { .bodegon { right: 3vw; height: 65svh; } }
+  .bodegon::before {
+    content: ''; position: absolute; inset: -31% -41% 21% -21%;
+    background: radial-gradient(closest-side at 77% 17%, rgb(255 150 70 / .19), transparent);
+    animation: titilar 3.7s ease-in-out infinite;
+  }
+  .bodegon img { position: relative; width: 100%; height: 100%; filter: brightness(.91) contrast(1.05) drop-shadow(0 0 41px rgb(0 0 0 / .91)); }
+
+  /* llamas dibujadas encima de las de la foto: nítidas a cualquier tamaño y vivas */
+  .llama {
+    position: absolute; width: 13%; aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(255 225 170 / .71), rgb(255 150 70 / .23) 37%, transparent 71%);
+    mix-blend-mode: screen;
+    animation: titilar 2.3s ease-in-out infinite;
+  }
+  .llama::after {
+    content: ''; position: absolute; left: 50%; bottom: 41%;
+    width: 25%; height: 61%;
+    translate: -50% 0;
+    border-radius: 50% 50% 50% 50% / 63% 63% 37% 37%;
+    background: radial-gradient(ellipse 50% 41% at 50% 71%, #fff 0 23%, #ffe7a8 41%, #ffad4d 67%, rgb(255 120 40 / 0) 100%);
+    transform-origin: 50% 100%;
+    animation: arder 1.3s ease-in-out infinite alternate;
+  }
+  .llama--1 { left: 62%; top: 5.5%; animation-duration: 2.1s; }
+  .llama--2 { left: 78.3%; top: 4.5%; animation-duration: 2.9s; animation-delay: -.7s; }
+  .llama--2::after { animation-delay: -.5s; }
+  .llama--3 { left: 95.7%; top: 5.3%; animation-duration: 2.5s; animation-delay: -1.3s; }
+  .llama--3::after { animation-delay: -.9s; }
+  @keyframes titilar {
+    0%, 100% { opacity: 1; scale: 1; } 23% { opacity: .77; scale: .93; } 41% { opacity: .97; scale: 1.05; }
+    63% { opacity: .71; scale: .95; } 81% { opacity: .93; scale: 1.03; }
+  }
+  @keyframes arder {
+    0% { transform: scaleY(1) skewX(0deg); } 37% { transform: scaleY(1.13) skewX(3deg); }
+    71% { transform: scaleY(.93) skewX(-2deg); } 100% { transform: scaleY(1.07) skewX(1deg); }
+  }
+
+  /* Al bajar se atraviesa el vitral: la luz roja inunda la pantalla y se apaga */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .portada { height: 157vh; view-timeline: --portada block; }
+      .ventanal { animation: atravesar linear both; animation-timeline: --portada; animation-range: contain 0% contain 100%; }
+      @keyframes atravesar { to { transform: scale(3.7); filter: brightness(1.19) saturate(1.13); } }
+      .lanceta, .bodegon, .nombre, .umbral { animation: disipar linear both; animation-timeline: --portada; animation-range: contain 0% contain 53%; }
+      @keyframes disipar { to { opacity: 0; filter: blur(7px); } }
+      .escena::after {
+        content: ''; position: absolute; inset: 0; z-index: 5; pointer-events: none;
+        background: var(--noche); opacity: 0;
+        animation: oscurecer linear both; animation-timeline: --portada; animation-range: exit 0% exit 41%;
+      }
+      @keyframes oscurecer { to { opacity: 1; } }
+    }
+  }
+</style>
