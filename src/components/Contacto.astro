@@ -1,0 +1,16 @@
+---
+// Contacto: el título y el sobre con las señas de Sabe.
+import Encabezado from './Encabezado.astro';
+import Sobre from './Sobre.astro';
+---
+
+<section class="contacto" id="contacto" aria-labelledby="t-contacto">
+  <div class="envoltura">
+    <Encabezado numeral="IV" titulo="Contacto" id="t-contacto" />
+    <Sobre />
+  </div>
+</section>
+
+<style>
+  .contacto { position: relative; padding-block: 141px 141px; overflow: clip; }
+</style>

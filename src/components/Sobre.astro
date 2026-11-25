@@ -1,0 +1,277 @@
+---
+// Sobre antiguo: llega de espaldas con el lacre, se levanta y se da vuelta solo.
+// Donde iría la dirección están el correo, Goodreads y Spotify de Sabe.
+import { Image } from 'astro:assets';
+import sello from '../assets/deco/sello.webp';
+import calas from '../assets/calas.jpg';
+import anemonas from '../assets/anemonas.jpg';
+
+const lineas = [
+  { clave: 'Correo', texto: 'lolasabetay@gmail.com', href: 'mailto:lolasabetay@gmail.com' },
+  { clave: 'Goodreads', texto: 'sab37', href: 'https://www.goodreads.com/user/show/134569998-sab37' },
+  { clave: 'Spotify', texto: 'Sabeta', href: 'https://open.spotify.com/user/p751kpree9g7fxbn783jcp1xy' },
+];
+---
+
+<div class="sobre-escena">
+  <div class="sobre-escenario">
+    <span class="sobre-sombra" aria-hidden="true"></span>
+    <div class="sobre-inclinacion">
+      <div class="sobre">
+        <div class="cara dorso" aria-hidden="true">
+          <span class="pliegues"></span>
+          <span class="solapa"></span>
+          <Image class="lacre" src={sello} widths={[201, 318]} sizes="201px" alt="" />
+        </div>
+        <div class="cara frente">
+          <div class="estampillas" aria-hidden="true">
+            <span class="estampilla estampilla--cala"><Image src={calas} widths={[121, 242]} sizes="121px" alt="" /><b>37</b></span>
+            <span class="estampilla estampilla--anemona"><Image src={anemonas} widths={[121, 242]} sizes="121px" alt="" /><b>13</b></span>
+            <svg class="matasellos" viewBox="0 0 301 181">
+              <defs>
+                <path id="aro" d="M31,91 a59,59 0 1,1 119,0 a59,59 0 1,1 -119,0" />
+                <filter id="tinta-sello"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="4" /><feDisplacementMap in="SourceGraphic" scale="2.5" /></filter>
+              </defs>
+              <g filter="url(#tinta-sello)">
+                <circle cx="91" cy="91" r="73" fill="none" stroke="currentColor" stroke-width="3" />
+                <circle cx="91" cy="91" r="47" fill="none" stroke="currentColor" stroke-width="1.5" />
+                <text font-size="15" letter-spacing="3"><textPath href="#aro">BUENOS AIRES · ARGENTINA ·</textPath></text>
+                <text x="91" y="87" font-size="17" text-anchor="middle">XXV XI</text>
+                <text x="91" y="107" font-size="15" text-anchor="middle">MMXXVI</text>
+                <path d="M171,61 q13,-11 27,0 t27,0 t27,0 t27,0 M171,81 q13,-11 27,0 t27,0 t27,0 t27,0 M171,101 q13,-11 27,0 t27,0 t27,0 t27,0 M171,121 q13,-11 27,0 t27,0 t27,0 t27,0" fill="none" stroke="currentColor" stroke-width="3" />
+              </g>
+            </svg>
+          </div>
+          <address class="destinatario">
+            <span class="destinatario__nombre">Sabetay</span>
+            {lineas.map((l) => (
+              <span class="linea">
+                <span class="clave">{l.clave}</span>
+                <a href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{l.texto}</a>
+              </span>
+            ))}
+          </address>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // inclinación suave hacia el cursor, como un papel que se sostiene en la mano
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const escenario = document.querySelector<HTMLElement>('.sobre-escenario')!;
+    const sobre = escenario.querySelector<HTMLElement>('.sobre-inclinacion')!;
+    const tope = (n: number) => Math.max(-0.5, Math.min(0.5, n));
+    escenario.addEventListener('pointermove', (e) => {
+      const r = sobre.getBoundingClientRect();
+      escenario.style.setProperty('--ry', `${(tope((e.clientX - r.left) / r.width - 0.5) * 9).toFixed(2)}deg`);
+      escenario.style.setProperty('--rx', `${(tope((e.clientY - r.top) / r.height - 0.5) * -7).toFixed(2)}deg`);
+    });
+    escenario.addEventListener('pointerleave', () => { escenario.style.removeProperty('--rx'); escenario.style.removeProperty('--ry'); });
+  }
+</script>
+
+<style>
+  .sobre-escena { position: relative; margin-top: 87px; }
+  .sobre-escenario {
+    --ancho: min(100%, (100svh - 121px) * 5 / 7);
+    display: grid; grid-template-columns: minmax(0, 1fr); place-items: center;
+    perspective: 1601px;
+  }
+  @media (width >= 761px) { .sobre-escenario { --ancho: min(961px, 100%, (100svh - 121px) * 11 / 7); } }
+  .sobre-sombra, .sobre-inclinacion { grid-area: 1 / 1; width: var(--ancho); }
+  /* sombra sobre la mesa: del mismo tamaño que el sobre, se aleja y se afina cuando se levanta */
+  .sobre-sombra {
+    aspect-ratio: 5 / 7;
+    border-radius: 7px;
+    background: rgb(0 0 0 / .87);
+    filter: blur(17px);
+    translate: 0 23px;
+    opacity: .77;
+  }
+  .sobre-inclinacion {
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transform-style: preserve-3d;
+    transition: transform .61s cubic-bezier(.2, .7, .2, 1);
+  }
+  .sobre {
+    position: relative;
+    aspect-ratio: 5 / 7;
+    transform-style: preserve-3d;
+  }
+  @media (width >= 761px) { .sobre, .sobre-sombra { aspect-ratio: 11 / 7; } }
+
+  .cara {
+    position: absolute; inset: 0;
+    backface-visibility: hidden;
+    border-radius: 3px;
+    overflow: clip;
+    background:
+      radial-gradient(ellipse at 29% 21%, rgb(255 250 236 / .41), transparent 61%),
+      radial-gradient(ellipse at 81% 87%, rgb(120 86 46 / .19), transparent 51%),
+      var(--papel) center / 601px,
+      #e2d3b4;
+    box-shadow: inset 0 0 0 1px rgb(120 95 60 / .45), inset 0 0 61px rgb(90 60 30 / .45);
+    color: var(--tinta);
+  }
+  .cara { isolation: isolate; }
+  /* penumbra de la cara que se aleja de la luz */
+  .cara::before {
+    content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: #1a0f08;
+    opacity: 0;
+  }
+  /* brillo que barre el papel mientras gira */
+  .cara::after {
+    content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(115deg, transparent 37%, rgb(255 252 240 / .37) 50%, transparent 63%) 100% 0 / 301% 100%;
+    mix-blend-mode: soft-light;
+  }
+  .dorso { transform: rotateY(180deg); }
+
+  .pliegues {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to top right, transparent calc(50% - 1px), rgb(90 60 30 / .31) 50%, rgb(255 250 235 / .23) calc(50% + 1px), transparent calc(50% + 3px)) left bottom / 50% 63% no-repeat,
+      linear-gradient(to top left, transparent calc(50% - 1px), rgb(90 60 30 / .31) 50%, rgb(255 250 235 / .23) calc(50% + 1px), transparent calc(50% + 3px)) right bottom / 50% 63% no-repeat;
+  }
+  .solapa {
+    position: absolute; left: 0; right: 0; top: 0; height: 61%;
+    background: linear-gradient(rgb(255 250 235 / .17), rgb(90 60 30 / .13)), var(--papel-solapa) center / 601px, #d6c4a0;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    filter: drop-shadow(0 5px 5px rgb(60 40 20 / .51));
+  }
+  .lacre {
+    position: absolute; left: 50%; top: 61%;
+    width: 33%; height: auto; translate: -50% -50%;
+    filter: drop-shadow(0 9px 11px rgb(0 0 0 / .55));
+  }
+  @media (width >= 761px) { .lacre { width: 21%; } }
+
+  .estampillas { position: absolute; right: 17px; top: 17px; display: flex; gap: 9px; }
+  @media (width >= 761px) { .estampillas { right: 31px; top: 31px; gap: 13px; } }
+  .estampilla {
+    position: relative;
+    width: 77px; height: 97px;
+    padding: 5px;
+    background: #f6efe1;
+    border: 3px dotted #dccca9;
+    box-shadow: 0 3px 7px rgb(60 40 20 / .31);
+  }
+  @media (width >= 761px) { .estampilla { width: 111px; height: 139px; padding: 7px; border-width: 5px; } }
+  .estampilla :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .estampilla--cala { rotate: 3deg; }
+  .estampilla--anemona { rotate: -2deg; }
+  .estampilla b {
+    position: absolute; right: 9px; bottom: 7px;
+    font: 700 17px/17px var(--titulo);
+    color: #f6efe1; text-shadow: 0 0 3px #000;
+  }
+  .matasellos {
+    position: absolute; right: 41px; top: 91px;
+    width: 181px;
+    color: rgb(36 22 18 / .71);
+    font-family: var(--texto);
+    font-weight: 600;
+    rotate: -9deg;
+    pointer-events: none;
+  }
+  @media (width >= 761px) { .matasellos { right: 131px; top: 51px; width: 241px; } }
+  .matasellos text { fill: currentColor; }
+
+  .destinatario {
+    position: absolute; left: 9%; right: 7%; bottom: 9%;
+    display: grid; gap: 7px;
+    font-style: normal;
+  }
+  /* como en un sobre de verdad, las señas van al centro */
+  @media (width >= 761px) { .destinatario { left: 31%; right: auto; bottom: 15%; } }
+  .destinatario__nombre {
+    margin-bottom: 11px;
+    font: 700 71px/73px var(--titulo);
+    color: var(--tinta);
+    rotate: -2deg;
+  }
+  @media (width >= 761px) { .destinatario__nombre { font-size: 107px; line-height: 107px; } }
+  .linea {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 17px;
+    padding-bottom: 7px;
+    border-bottom: 1px dashed rgb(42 26 20 / .35);
+  }
+  .clave {
+    min-width: 107px;
+    font: 600 17px/21px var(--texto);
+    font-variant-caps: all-small-caps;
+    letter-spacing: 3px;
+    color: rgb(42 26 20 / .71);
+  }
+  .linea a {
+    position: relative;
+    font: italic 500 21px/29px var(--texto);
+    color: var(--tinta);
+    text-decoration-color: rgb(139 0 0 / .55);
+  }
+  @media (width >= 761px) { .linea a { font-size: 27px; line-height: 35px; } }
+  .linea a:hover { color: var(--carmesi); }
+  /* al pasar por un enlace cae una gota */
+  .linea a::after {
+    content: ''; position: absolute; left: 71%; top: calc(100% + 3px);
+    width: 5px; height: 7px;
+    background: var(--carmesi);
+    border-radius: 50% 50% 50% 50% / 61% 61% 41% 41%;
+    opacity: 0; pointer-events: none;
+  }
+  .linea a:hover::after { animation: gotear 1.3s ease-in forwards; }
+  @keyframes gotear {
+    0% { opacity: 0; transform: translateY(-5px) scale(.3); }
+    23% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(27px) scaleY(1.31); }
+  }
+
+  /* llega de espaldas sobre la mesa, queda quieto en el centro, se levanta, se da vuelta y se apoya */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .sobre-escena { height: 221svh; margin-block: -7svh -15svh; view-timeline: --sobre block; }
+      .sobre-escenario { position: sticky; top: 0; height: 100svh; }
+      .sobre, .sobre-sombra, .cara::before, .cara::after {
+        animation-timeline: --sobre;
+        animation-range: entry 25% contain 100%;
+        animation-fill-mode: both;
+        animation-timing-function: linear;
+      }
+      .sobre { animation-name: dar-vuelta; }
+      .sobre-sombra { animation-name: sombra; }
+      .dorso::before { animation-name: penumbra-dorso; }
+      .frente::before { animation-name: penumbra-frente; }
+      .cara::after { animation-name: brillo; }
+
+      @keyframes dar-vuelta {
+        0% { transform: translateZ(0) rotateX(37deg) rotateZ(-11deg) rotateY(180deg) scale(.93); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+        38% { transform: translateZ(0) rotateX(13deg) rotateZ(-4deg) rotateY(180deg) scale(1); }
+        47% { transform: translateZ(0) rotateX(11deg) rotateZ(-3deg) rotateY(180deg) scale(1); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+        64% { transform: translateZ(161px) rotateX(7deg) rotateZ(-2deg) rotateY(90deg) scale(1); animation-timing-function: cubic-bezier(.1, .4, .3, 1); }
+        82%, 100% { transform: translateZ(0) rotateX(0deg) rotateZ(0deg) rotateY(0deg) scale(1); }
+      }
+      @keyframes sombra {
+        0% { opacity: .31; translate: 0 81px; scale: .91; filter: blur(31px); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+        38%, 47% { opacity: .77; translate: 0 23px; scale: 1; filter: blur(17px); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+        64% { opacity: .41; translate: 0 67px; scale: .13 1.03; filter: blur(41px); animation-timing-function: cubic-bezier(.1, .4, .3, 1); }
+        82%, 100% { opacity: .77; translate: 0 23px; scale: 1; filter: blur(17px); }
+      }
+      @keyframes penumbra-dorso {
+        0% { opacity: .23; }
+        38%, 47% { opacity: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+        64%, 100% { opacity: .67; }
+      }
+      @keyframes penumbra-frente {
+        0%, 64% { opacity: .67; animation-timing-function: cubic-bezier(.1, .4, .3, 1); }
+        82%, 100% { opacity: 0; }
+      }
+      @keyframes brillo {
+        0%, 47% { background-position: 100% 0; }
+        82%, 100% { background-position: 0 0; }
+      }
+    }
+  }
+</style>
