@@ -1,0 +1,77 @@
+---
+// Los ojos delineados de Siouxsie, vectorizados desde la foto del moodboard:
+// parpadean solos y siguen al cursor con la mirada.
+import ojos from '../assets/deco/ojos-siouxsie.svg?raw';
+---
+
+<figure class="ojos">
+  <Fragment set:html={ojos} />
+  <figcaption>Siouxsie and the Banshees</figcaption>
+</figure>
+
+<script>
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const figura = document.querySelector<HTMLElement>('.ojos')!;
+  let visible = false;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(figura);
+
+  if (!quieto) {
+    // parpadeos a intervalos irregulares, a veces dobles
+    const parpadear = () => {
+      if (visible) {
+        figura.classList.remove('parpadea');
+        void figura.offsetWidth;
+        figura.classList.add('parpadea');
+        if (Math.random() < 0.13) setTimeout(() => { figura.classList.remove('parpadea'); void figura.offsetWidth; figura.classList.add('parpadea'); }, 380);
+      }
+      setTimeout(parpadear, 2900 + Math.random() * 3800);
+    };
+    setTimeout(parpadear, 1700);
+
+    // la mirada sigue al cursor
+    addEventListener('pointermove', (e) => {
+      if (!visible) return;
+      const r = figura.getBoundingClientRect();
+      const dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
+      const dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height * 1.5)));
+      figura.style.setProperty('--mx', `${(dx * 19).toFixed(1)}px`);
+      figura.style.setProperty('--my', `${(dy * 7).toFixed(1)}px`);
+    }, { passive: true });
+  }
+</script>
+
+<style>
+  .ojos {
+    position: relative;
+    margin-top: 107px;
+    height: min(53svh, 51vw);
+    background: #000;
+    overflow: clip;
+  }
+  .ojos :global(svg) { display: block; width: 100%; height: 100%; }
+
+  /* bandas negras de cine */
+  .ojos::before, .ojos::after {
+    content: ''; position: absolute; left: 0; right: 0; height: 11%; background: #000; z-index: 1;
+  }
+  .ojos::before { top: 0; }
+  .ojos::after { bottom: 0; }
+  figcaption {
+    position: absolute; z-index: 2; left: var(--lateral); bottom: 3px;
+    font: 500 17px/23px var(--texto);
+    font-variant-caps: all-small-caps;
+    letter-spacing: 3px;
+    color: #a7b1bf;
+  }
+
+  .ojos :global(.ojo__parpado) { transform: translateY(calc(var(--recorrido) * -1)); }
+  .ojos :global(.ojo__iris) {
+    transform: translate(var(--mx, 0px), var(--my, 0px));
+    transition: transform .71s cubic-bezier(.2, .7, .2, 1);
+  }
+  .ojos:global(.parpadea) :global(.ojo__parpado) { animation: parpadear .29s cubic-bezier(.45, 0, .55, 1); }
+  @keyframes parpadear {
+    0%, 100% { transform: translateY(calc(var(--recorrido) * -1)); }
+    43%, 57% { transform: translateY(0); }
+  }
+</style>

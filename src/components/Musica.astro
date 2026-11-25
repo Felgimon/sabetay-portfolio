@@ -1,0 +1,71 @@
+---
+// Música y cine: espiral hipnótica, los ojos de Siouxsie, sus playlists en vinilo,
+// discos favoritos, películas de terror en cinta de cine y lo que vio de chica.
+import Encabezado from './Encabezado.astro';
+import OjosSiouxsie from './OjosSiouxsie.astro';
+import espiral from '../assets/deco/espiral.svg';
+---
+
+<section class="musica" id="musica" aria-labelledby="t-musica" style={`--espiral:url("${espiral.src}")`}>
+  <div class="espiral" aria-hidden="true"><span></span></div>
+  <div class="envoltura">
+    <Encabezado numeral="III" titulo="Música y cine" id="t-musica"
+      bajada="Darkwave, post punk, bandas sonoras oscuras y metal extremo. Cine de terror, animación gótica y las películas con las que crecí." />
+  </div>
+
+  <OjosSiouxsie />
+</section>
+
+<style>
+  .musica {
+    position: relative;
+    padding-top: 141px;
+    overflow: clip;
+    color: var(--frio);
+    background: linear-gradient(#0b0b0f, #0c1019 13%, #0d1424 57%, #0a0d15 87%, #0b0b0f);
+    view-timeline: --musica block;
+  }
+
+  /* espiral hipnótica en blanco y negro detrás del título */
+  .espiral {
+    position: absolute; left: 50%; top: -21vmax;
+    width: 121vmax; aspect-ratio: 1;
+    translate: -50% 0;
+    pointer-events: none;
+    opacity: .15;
+    mask-image: radial-gradient(closest-side, #000 17%, transparent 61%);
+  }
+  .espiral span {
+    position: absolute; inset: 0;
+    background: var(--espiral) center / contain no-repeat;
+    animation: girar 71s linear infinite;
+  }
+  @keyframes girar { to { rotate: 1turn; } }
+
+  /* tipografía con temblor de stop motion, a lo Tim Burton */
+  .musica :global(.titulo), .subtitulo {
+    color: #e4e9ef;
+    animation: stopmotion .53s steps(1) infinite;
+  }
+  @keyframes stopmotion {
+    0% { rotate: -.5deg; translate: 0 0; } 33% { rotate: .3deg; translate: 1px -1px; } 66% { rotate: -.1deg; translate: -1px 1px; }
+  }
+  .musica :global(.bajada) {
+    max-width: 51ch;
+    font-variant-caps: normal;
+    font-style: italic;
+    letter-spacing: 0;
+    font-size: 21px; line-height: 31px;
+    color: #b5bfcc;
+    text-shadow: 0 0 7px var(--noche), 0 0 17px var(--noche);
+  }
+  .musica :global(.numeral) { filter: grayscale(1) brightness(1.1); }
+
+  /* la espiral gira con el scroll */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .espiral { animation: espiral linear both; animation-timeline: --musica; animation-range: cover; }
+      @keyframes espiral { to { rotate: -1.5turn; scale: 1.31; } }
+    }
+  }
+</style>
