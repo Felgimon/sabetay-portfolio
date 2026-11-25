@@ -1,0 +1,74 @@
+---
+// Cierre: la paleta de Sabe en tarjetas Pantone, entre sus calas negras, y la firma.
+import { Image } from 'astro:assets';
+import calas from '../assets/calas.jpg';
+
+const tarjetas = [
+  { color: '#4E0000', marca: 'PANTONE®', codigo: '4975 C', nombre: 'Red Inferno' },
+  { color: '#7D2027', marca: 'PANTONE®', codigo: '19 1555 TCX', nombre: 'Red Dahlia' },
+  { color: '#1C101A', marca: 'PANTONE®', codigo: '7449 C', nombre: 'Deep Amethyst' },
+  { color: 'linear-gradient(135deg, #8d8a88, #e9e7e3 41%, #a9a6a3 59%, #d7d5d1)', marca: 'Antique', codigo: 'Silver', nombre: '#C0C0C0' },
+];
+---
+
+<footer class="paleta">
+  <Image class="calas" src={calas} widths={[601, 1170]} sizes="(width >= 761px) 601px, 101vw" alt="Calas negras, sus flores favoritas" />
+  <div class="envoltura">
+    <h2 class="paleta__titulo">Paleta</h2>
+    <ul class="pantones">
+      {tarjetas.map((t) => (
+        <li class="pantone" style={`--c:${t.color}`}>
+          <b>{t.marca}</b>{t.codigo}<span>{t.nombre}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="firma">Sabetay, Lola <span>Buenos Aires, MMXXVI</span></p>
+  </div>
+</footer>
+
+<style>
+  .paleta {
+    position: relative;
+    padding-block: 141px 107px;
+    overflow: clip;
+    text-align: center;
+    border-top: 1px solid rgb(192 192 192 / .11);
+  }
+  .calas {
+    position: absolute; left: 50%; bottom: -21%;
+    width: min(601px, 101vw); height: auto;
+    translate: -50% 0;
+    opacity: .71;
+    mask-image: radial-gradient(closest-side, #000 41%, transparent);
+    pointer-events: none;
+  }
+  .envoltura { position: relative; }
+  .paleta__titulo { font: 700 49px/51px var(--titulo); color: var(--plata-clara); }
+  .pantones { display: flex; flex-wrap: wrap; justify-content: center; gap: 17px; margin-top: 41px; }
+  .pantone {
+    display: flex; flex-direction: column;
+    width: 131px; height: 191px;
+    padding: 0 11px 13px;
+    background: #f4f1ea;
+    color: #111;
+    font: 700 15px/17px var(--texto);
+    text-align: left;
+    box-shadow: 0 17px 27px rgb(0 0 0 / .61);
+  }
+  .pantone:nth-child(1) { rotate: -3deg; }
+  .pantone:nth-child(2) { rotate: 1deg; }
+  .pantone:nth-child(3) { rotate: -1deg; }
+  .pantone:nth-child(4) { rotate: 3deg; }
+  .pantone::before { content: ''; flex: 1; margin: 0 -11px 11px; background: var(--c); }
+  .pantone b { font-size: 17px; line-height: 19px; font-weight: 800; }
+  .pantone span { font-weight: 500; color: #4a4a4a; }
+
+  .firma { margin-top: 61px; font: 800 37px/41px var(--titulo); color: var(--plata-clara); }
+  .firma span {
+    display: block; margin-top: 7px;
+    font: 500 17px/23px var(--texto);
+    font-variant-caps: all-small-caps;
+    letter-spacing: 3px;
+    color: var(--plata-oscura);
+  }
+</style>
