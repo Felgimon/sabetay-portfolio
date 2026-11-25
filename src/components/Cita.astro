@@ -1,0 +1,93 @@
+---
+// Cita de un libro favorito: se escribe con tinta fresca (roja) que se seca en plata al aparecer.
+interface Props {
+  n: number;
+  texto: string;
+  obra: string;
+  autor: string;
+  nota?: string;
+}
+const { n, texto, obra, autor, nota } = Astro.props;
+---
+
+<figure class={`cita cita--${n}`}>
+  <slot />
+  <blockquote><p>“{texto}”</p></blockquote>
+  <figcaption><cite>{obra}</cite><span>{autor}</span></figcaption>
+  {nota && <p class="nota-margen">{nota}</p>}
+</figure>
+
+<script>
+  for (const p of document.querySelectorAll<HTMLElement>('.cita blockquote p')) {
+    const palabras = p.textContent!.trim().split(/\s+/);
+    p.textContent = '';
+    palabras.forEach((texto, i) => {
+      const palabra = document.createElement('span');
+      palabra.className = 'palabra';
+      palabra.style.setProperty('--d', `${(i * 0.071).toFixed(3)}s`);
+      palabra.textContent = texto;
+      p.append(palabra, ' ');
+    });
+  }
+  const lector = new IntersectionObserver((vistas) => {
+    for (const vista of vistas) {
+      if (!vista.isIntersecting) continue;
+      vista.target.classList.add('escrita');
+      lector.unobserve(vista.target);
+    }
+  }, { threshold: 0.41 });
+  document.querySelectorAll('.cita').forEach((cita) => lector.observe(cita));
+</script>
+
+<style>
+  .cita {
+    position: relative;
+    align-self: start;
+    padding: 53px 41px 41px;
+    background: linear-gradient(160deg, #17101a, #0e0b10);
+    border: 1px solid rgb(192 192 192 / .41);
+    outline: 1px solid rgb(192 192 192 / .19);
+    outline-offset: -11px;
+    box-shadow: 0 27px 61px rgb(0 0 0 / .61);
+  }
+  @media (width >= 1101px) { .cita { padding: 67px 57px 53px; } }
+  .cita::before, .cita::after {
+    content: '✦';
+    position: absolute;
+    font: 15px/15px var(--texto);
+    color: var(--plata);
+  }
+  .cita::before { top: -9px; left: 21px; }
+  .cita::after { bottom: -9px; right: 21px; }
+  .cita--1 { rotate: -1deg; }
+  .cita--3 { rotate: 1deg; }
+  @media (width >= 761px) { .cita--2, .cita--4 { translate: 0 107px; } }
+
+  blockquote p {
+    position: relative;
+    font: italic 500 29px/41px var(--texto);
+    color: var(--plata-clara);
+    text-wrap: pretty;
+  }
+  @media (width >= 1101px) { blockquote p { font-size: 33px; line-height: 45px; } }
+
+  figcaption { margin-top: 27px; display: grid; gap: 3px; }
+  cite { font: 700 27px/31px var(--titulo); font-style: normal; color: var(--plata-clara); }
+  figcaption span {
+    font: 500 17px/23px var(--texto);
+    font-variant-caps: all-small-caps;
+    letter-spacing: 3px;
+    color: var(--plata-oscura);
+  }
+  .nota-margen { position: absolute; right: 17px; top: -27px; }
+
+  /* tinta fresca: cada palabra aparece roja y se seca en plata */
+  .cita :global(.palabra) { color: transparent; }
+  .cita:global(.escrita) :global(.palabra) { animation: tinta 1.9s var(--d) forwards; }
+  @keyframes tinta {
+    0% { color: transparent; }
+    17% { color: #c42a35; text-shadow: 0 0 5px rgb(196 42 53 / .41); }
+    100% { color: var(--plata-clara); text-shadow: none; }
+  }
+  @media print { .cita :global(.palabra) { color: inherit; } }
+</style>

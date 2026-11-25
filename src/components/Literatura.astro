@@ -1,0 +1,137 @@
+---
+// Literatura: pila de libros con tintero, el texto de Sabe, su Goodreads y citas de libros favoritos.
+import { Image } from 'astro:assets';
+import Encabezado from './Encabezado.astro';
+import Cita from './Cita.astro';
+import libros from '../assets/libros.png';
+import tintero from '../assets/deco/tintero.svg';
+import sello from '../assets/deco/sello.webp';
+import encaje from '../assets/deco/encaje.webp';
+import frankenstein from '../assets/frankenstein.png';
+import poe from '../assets/poe.png';
+
+const goodreads = 'https://www.goodreads.com/user/show/134569998-sab37';
+---
+
+<section class="literatura" id="literatura" aria-labelledby="t-literatura" style={`--encaje:url("${encaje.src}")`}>
+  <div class="literatura__encaje" aria-hidden="true"></div>
+  <div class="envoltura">
+    <div class="cabecera">
+      <div class="naturaleza-muerta" aria-hidden="true">
+        <Image class="naturaleza-muerta__libros" src={libros} widths={[289]} alt="" />
+        <img class="naturaleza-muerta__tintero" src={tintero.src} alt="" />
+      </div>
+      <Encabezado numeral="II" titulo="Literatura" id="t-literatura" bajada="Lecturas, estanterías y subrayados" />
+    </div>
+
+    <div class="cuerpo">
+      <p class="texto">Desde el romanticismo sombrío de Mary Shelley y Edgar Allan Poe hasta el horror visceral contemporáneo de Stephen King, la narrativa oscura es mi refugio. Explorá mis lecturas actuales, estanterías temáticas y puntuaciones completas en Goodreads.</p>
+      <a class="boton" href={goodreads} target="_blank" rel="noopener">
+        <Image class="boton__sello" src={sello} widths={[87, 174]} sizes="87px" alt="" />
+        <span>Mis lecturas en Goodreads</span>
+      </a>
+    </div>
+
+    <div class="citas">
+      <Cita n={1} texto="Aprendí cómo se operaba la maravilla de la vida y de la muerte; examiné y analicé todas las minucias de la causalidad…"
+        obra="Frankenstein o el moderno Prometeo" autor="Mary Shelley" nota="gótico">
+        <Image class="sticker" src={frankenstein} widths={[151, 302]} sizes="151px" alt="" />
+      </Cita>
+      <Cita n={2} texto="Los límites que dividen la Vida de la Muerte son, en el mejor de los casos, sombríos y vagos."
+        obra="Narraciones extraordinarias" autor="Edgar Allan Poe" nota="terror psicológico">
+        <Image class="poe" src={poe} widths={[315, 630]} sizes="315px" alt="" />
+      </Cita>
+      <Cita n={3} texto="Ningún organismo vivo puede continuar existiendo durante mucho tiempo en condiciones de realidad absoluta; incluso se dice que las alondras y los saltamontes sueñan."
+        obra="La maldición de Hill House" autor="Shirley Jackson" />
+      <Cita n={4} texto="Los monstruos son reales, y los fantasmas también son reales. Viven dentro de nosotros, y a veces, ganan."
+        obra="El resplandor" autor="Stephen King" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .literatura {
+    position: relative;
+    padding-block: 141px 171px;
+    overflow: clip;
+    background: linear-gradient(#0b0b0f, #110a0e 51%, #0b0b0f);
+  }
+  .literatura__encaje {
+    position: absolute; inset: 0;
+    background: var(--encaje) center / cover no-repeat;
+    opacity: .19;
+    mask-image: linear-gradient(transparent, #000 13%, #000 47%, transparent 81%);
+  }
+
+  .cabecera { position: relative; display: grid; gap: 41px; align-items: end; }
+  @media (width >= 761px) { .cabecera { grid-template-columns: auto 1fr; gap: 67px; } }
+
+  .naturaleza-muerta { position: relative; width: 291px; height: 401px; margin-inline: auto; }
+  .naturaleza-muerta__libros {
+    position: absolute; left: 0; bottom: 0;
+    width: 77%;
+    transform: scaleX(-1);
+    mask-image: linear-gradient(to right, transparent, #000 15%);
+    filter: sepia(.27) brightness(.87) contrast(1.07) drop-shadow(0 17px 27px rgb(0 0 0 / .81));
+  }
+  .naturaleza-muerta__tintero {
+    position: absolute; right: -21%; bottom: -1%;
+    width: 71%;
+    filter: drop-shadow(0 13px 17px rgb(0 0 0 / .81));
+  }
+
+  .cuerpo { margin-top: 67px; max-width: 631px; }
+  @media (width >= 761px) { .cuerpo { margin: 87px 0 0 auto; } }
+  .texto { font: 500 25px/37px var(--texto); color: var(--plata-clara); text-wrap: pretty; }
+  @media (width >= 1101px) { .texto { font-size: 29px; line-height: 43px; } }
+  .texto::first-letter {
+    float: left;
+    margin: 5px 11px 0 0;
+    font: 800 101px/79px var(--titulo);
+    color: var(--sangre);
+  }
+
+  /* botón base: etiqueta del moodboard con su sello de lacre */
+  .boton {
+    position: relative;
+    display: inline-flex; align-items: center;
+    min-height: 63px;
+    margin-top: 41px;
+    padding: 13px 37px 13px 83px;
+    background: var(--etiqueta-larga) center / 100% 100% no-repeat;
+    color: var(--tinta);
+    font: 700 19px/23px var(--titulo);
+    letter-spacing: 1px;
+    white-space: nowrap;
+    text-decoration: none;
+    filter: drop-shadow(0 11px 17px rgb(0 0 0 / .71));
+    transition: translate .4s, filter .4s;
+  }
+  @media (width >= 761px) { .boton { min-height: 69px; padding: 13px 59px 13px 97px; font-size: 23px; line-height: 27px; } }
+  .boton:hover { color: var(--carmesi); translate: 0 -3px; filter: drop-shadow(0 17px 21px rgb(0 0 0 / .81)); }
+  .boton__sello {
+    position: absolute; left: -11px; top: 50%;
+    width: 79px; height: auto; translate: 0 -50%;
+    rotate: -11deg;
+    filter: drop-shadow(0 5px 7px rgb(0 0 0 / .61));
+    transition: rotate .6s cubic-bezier(.2, .7, .2, 1);
+  }
+  @media (width >= 761px) { .boton__sello { width: 89px; } }
+  .boton:hover .boton__sello { rotate: 7deg; }
+
+  .citas { display: grid; gap: 87px; margin-top: 141px; }
+  @media (width >= 761px) { .citas { grid-template-columns: 1fr 1fr; gap: 107px 67px; margin-top: 171px; } }
+
+  .sticker {
+    position: absolute; right: -17px; bottom: -41px; z-index: 1;
+    width: 121px; rotate: 13deg;
+    filter: drop-shadow(0 9px 13px rgb(0 0 0 / .71));
+  }
+  @media (width >= 1101px) { .sticker { width: 151px; right: -41px; } }
+  .poe {
+    position: absolute; right: 7px; bottom: 7px;
+    height: 71%; width: auto;
+    opacity: .11;
+    pointer-events: none;
+  }
+</style>
