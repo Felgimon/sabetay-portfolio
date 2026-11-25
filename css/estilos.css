@@ -432,3 +432,186 @@ a:hover { text-decoration-color: var(--sangre); color: var(--plata-clara); }
     @keyframes oscurecer { to { opacity: 1; } }
   }
 }
+
+/* ───────────── I · Medicina ───────────── */
+
+.medicina {
+  position: relative;
+  display: grid;
+  overflow: clip;
+  background: linear-gradient(#0b0b0f, #0e0b10 41%, #0b0b0f);
+  view-timeline: --medicina block;
+}
+.medicina__fondo, .medicina__contenido { grid-area: 1 / 1; }
+
+.medicina__fondo {
+  position: sticky; top: 0;
+  height: 100vh; height: 100svh;
+  align-self: start;
+  pointer-events: none;
+}
+.lamina { position: absolute; max-width: none; }
+.lamina--esqueleto { height: 89svh; right: -21vw; top: 7svh; opacity: .43; --v: 9; }
+.lamina--ojo { width: 51vw; left: -11vw; bottom: 3svh; opacity: .67; --v: 17; }
+.lamina--bisturi { height: 45svh; left: 61vw; top: 3svh; rotate: 27deg; opacity: .51; --v: 13; }
+.lamina--sierra { width: 61vw; left: 11vw; bottom: 3svh; rotate: -9deg; opacity: .37; --v: 5; }
+.lamina--trepano { height: 33svh; right: 5vw; bottom: 11svh; rotate: 15deg; opacity: .41; --v: 11; }
+.lamina--pinza { height: 37svh; left: 3vw; top: 7svh; rotate: -21deg; opacity: .33; --v: 7; }
+@media (width >= 761px) {
+  .lamina--esqueleto { right: 3vw; }
+  .lamina--ojo { width: 23vw; left: 3vw; bottom: 1svh; }
+  .lamina--sierra { width: 33vw; left: 33vw; }
+}
+
+.medicina__contenido {
+  position: relative; z-index: 2;
+  width: 100%;
+  padding-block: 141px 171px;
+}
+@media (width >= 1101px) { .medicina__contenido { padding-block: 171px 231px; } }
+.medicina .entrada { margin-top: 41px; text-shadow: 0 0 17px var(--noche), 0 0 7px var(--noche); }
+
+.fichas {
+  position: relative;
+  display: grid;
+  gap: 67px;
+  margin-top: 107px;
+  padding-left: 31px;
+}
+@media (width >= 761px) { .fichas { gap: 31svh; margin-top: 21svh; padding-left: 0; } }
+
+/* Hilo de sutura que cose las tres fichas */
+.sutura {
+  position: absolute; left: 7px; top: -41px; bottom: 0;
+  width: 17px;
+  background:
+    linear-gradient(var(--carmesi), var(--carmesi)) center / 1px 100% no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='27'%3E%3Cpath d='M3 7 L14 17 M14 7 L3 17' stroke='%23a3141f' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center top / 17px 27px repeat-y;
+  opacity: .81;
+}
+@media (width >= 761px) { .sutura { left: 50%; } }
+
+.fichas__pista {
+  font: 13px/19px var(--versalitas);
+  letter-spacing: 3px;
+  color: var(--plata-oscura);
+}
+@media (width >= 761px) { .fichas__pista { margin-left: 53%; } }
+
+.ficha {
+  position: relative;
+  isolation: isolate;
+  display: grid; align-content: center; justify-items: start; gap: 3px;
+  width: min(381px, 100%);
+  aspect-ratio: 524 / 298;
+  padding: 27px 53px 27px 57px;
+  border: 0;
+  background: none;
+  color: var(--tinta);
+  text-align: left;
+  cursor: pointer;
+  transition: rotate .5s cubic-bezier(.2, .7, .2, 1), translate .5s cubic-bezier(.2, .7, .2, 1);
+}
+/* la sombra va en el papel y no en el botón: Chrome deja de pintar el texto con drop-shadow en botones rotados */
+.ficha::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: url(../img/etiqueta-ficha.webp) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 17px 21px rgb(0 0 0 / .71));
+  transition: filter .5s;
+}
+.ficha:hover { translate: 0 -9px; rotate: 0deg; }
+.ficha:hover::before { filter: drop-shadow(0 27px 31px rgb(0 0 0 / .81)) drop-shadow(0 0 1px var(--carmesi)); }
+.ficha--1 { rotate: -3deg; }
+.ficha--2 { rotate: 2deg; }
+.ficha--3 { rotate: -1deg; }
+@media (width >= 761px) {
+  .ficha--1 { margin-left: 53%; }
+  .ficha--2 { margin-left: 7%; }
+  .ficha--3 { margin-left: 41%; }
+}
+.ficha__num { font: 13px/15px var(--versalitas); letter-spacing: 3px; color: var(--carmesi); }
+.ficha__titulo { font: 41px/45px var(--gotica); }
+.ficha__linea { font: italic 17px/23px var(--texto); color: #4a3528; }
+@media (width >= 1101px) { .ficha__titulo { font-size: 47px; line-height: 51px; } .ficha__linea { font-size: 19px; line-height: 25px; } }
+
+/* Ficha abierta: se adelanta y ocupa la pantalla */
+.lamina-abierta {
+  width: min(1101px, 100vw - 27px);
+  max-width: none; max-height: calc(100svh - 27px);
+  padding: 0; border: 0;
+  background: none;
+  color: var(--tinta);
+  overflow: visible;
+}
+.lamina-abierta::backdrop { background: rgb(5 3 4 / .83); backdrop-filter: blur(7px) saturate(.41); }
+
+.lamina-abierta__papel {
+  position: relative;
+  display: grid; gap: 27px;
+  max-height: calc(100svh - 27px);
+  overflow: auto;
+  padding: 77px 27px 41px;
+  background: url(../img/grano.png), radial-gradient(ellipse at 41% 31%, #f1e6cc, #dccaa3 71%, #b9a27a);
+  border: 3px double rgb(42 26 20 / .51);
+  box-shadow: inset 0 0 53px rgb(90 60 30 / .51);
+}
+@media (width >= 761px) {
+  .lamina-abierta__papel {
+    grid-template-columns: 5fr 7fr; align-items: center; gap: 53px;
+    min-height: min(691px, 87svh); padding: 97px 101px 87px;
+    background: none; border: 0; box-shadow: none;
+    border-image: url(../img/etiqueta-grande.webp) 71 fill / 67px stretch;
+  }
+}
+.lamina-abierta__img { width: 100%; max-height: 41svh; object-fit: contain; filter: invert(1) sepia(.41) contrast(1.21); }
+@media (width >= 761px) { .lamina-abierta__img { max-height: 61svh; } }
+.lamina-abierta__img--ojo { filter: sepia(.21) saturate(.91); mix-blend-mode: multiply; }
+.lamina-abierta__img--instrumental {
+  display: flex; align-items: flex-end; justify-content: center; gap: 13px; flex-wrap: wrap;
+  filter: invert(1) sepia(.51);
+}
+.lamina-abierta__img--instrumental img { height: 201px; width: auto; }
+.lamina-abierta__img--instrumental img:last-child { height: auto; width: 100%; }
+
+/* un velo de pergamino limpio detrás del texto para que las manchas del papel no lo tapen */
+.lamina-abierta__texto { position: relative; isolation: isolate; }
+.lamina-abierta__texto::before {
+  content: ''; position: absolute; inset: -41px -53px; z-index: -1;
+  background: radial-gradient(closest-side, rgb(236 224 196 / .87) 61%, transparent);
+}
+.lamina-abierta__num { font: 13px/15px var(--versalitas); letter-spacing: 3px; color: var(--carmesi); }
+.lamina-abierta h3 { margin-top: 7px; font: 400 61px/63px var(--gotica); }
+@media (width >= 1101px) { .lamina-abierta h3 { font-size: 81px; line-height: 83px; } }
+.lamina-abierta__entrada { margin-top: 17px; font: italic 25px/35px var(--texto); text-wrap: pretty; }
+.lamina-abierta__texto > p:not([class]) { margin-top: 17px; color: #3b2a20; text-wrap: pretty; }
+.lamina-abierta .nota-margen { margin-top: 21px; color: var(--carmesi); }
+
+.cerrar {
+  position: absolute; top: 23px; right: 27px;
+  width: 121px; height: 51px;
+  border: 0; cursor: pointer;
+  background: url(../img/etiqueta-placa.webp) center / 100% 100% no-repeat;
+  color: var(--tinta);
+  font: 15px/15px var(--versalitas); letter-spacing: 3px;
+  transition: rotate .3s;
+}
+.cerrar:hover { rotate: -3deg; }
+
+::view-transition-group(ficha) { animation-duration: .61s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+/* donde no hay View Transitions la ficha se acerca sola */
+@supports not (view-transition-name: none) {
+  .lamina-abierta[open] { animation: acercar .5s cubic-bezier(.2, .7, .2, 1); }
+  @keyframes acercar { from { opacity: 0; scale: .93; } }
+}
+
+/* Al bajar, las láminas se desenfocan y pierden el color; la sutura se cose sola */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lamina { animation: desvanecer linear both; animation-timeline: --medicina; animation-range: contain 0% contain 100%; }
+    @keyframes desvanecer {
+      to { filter: blur(11px) saturate(.07) brightness(.67); translate: 0 calc(var(--v, 7) * -1svh); }
+    }
+    .sutura { animation: coser linear both; animation-timeline: --medicina; animation-range: contain 0% contain 71%; }
+    @keyframes coser { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+  }
+}

@@ -69,6 +69,89 @@
   </header>
 
   <main id="contenido">
+    <section class="medicina" id="medicina" aria-labelledby="t-medicina">
+      <div class="medicina__fondo" aria-hidden="true">
+        <img class="lamina lamina--esqueleto" src="img/esqueleto.webp" alt="">
+        <img class="lamina lamina--ojo" src="img/ojo.webp" alt="">
+        <img class="lamina lamina--bisturi" src="img/bisturi.svg" alt="">
+        <img class="lamina lamina--sierra" src="img/sierra.svg" alt="">
+        <img class="lamina lamina--trepano" src="img/trepano.svg" alt="">
+        <img class="lamina lamina--pinza" src="img/pinza.svg" alt="">
+      </div>
+
+      <div class="medicina__contenido envoltura">
+        <header class="encabezado">
+          <p class="numeral">I</p>
+          <h2 class="titulo" id="t-medicina">Medicina</h2>
+          <p class="bajada">Facultad de Medicina, Universidad de Buenos Aires</p>
+        </header>
+        <p class="entrada">Estudio el cuerpo como quien lee un libro antiguo: con paciencia, con lupa y sin saltear páginas.</p>
+
+        <div class="fichas">
+          <span class="sutura" aria-hidden="true"></span>
+          <p class="fichas__pista">Tocá una ficha para acercarla</p>
+          <button class="ficha ficha--1" type="button" data-ficha="anatomia" aria-haspopup="dialog">
+            <span class="ficha__num">I</span>
+            <span class="ficha__titulo">Anatomía</span>
+            <span class="ficha__linea">Doscientos seis huesos y ningún atajo.</span>
+          </button>
+          <button class="ficha ficha--2" type="button" data-ficha="ojo" aria-haspopup="dialog">
+            <span class="ficha__num">II</span>
+            <span class="ficha__titulo">El ojo</span>
+            <span class="ficha__linea">Deja ver adentro del cuerpo sin abrir nada.</span>
+          </button>
+          <button class="ficha ficha--3" type="button" data-ficha="instrumental" aria-haspopup="dialog">
+            <span class="ficha__num">III</span>
+            <span class="ficha__titulo">Instrumental</span>
+            <span class="ficha__linea">Herramientas hermosas para un oficio brutal.</span>
+          </button>
+        </div>
+      </div>
+
+      <dialog class="lamina-abierta" id="ficha-anatomia" aria-labelledby="fa-t">
+        <div class="lamina-abierta__papel">
+          <img class="lamina-abierta__img" src="img/esqueleto.webp" alt="Grabado antiguo de una caja torácica, columna y pelvis">
+          <div class="lamina-abierta__texto">
+            <p class="lamina-abierta__num">Ficha I</p>
+            <h3 id="fa-t">Anatomía</h3>
+            <p class="lamina-abierta__entrada">Doscientos seis huesos y ningún atajo.</p>
+            <p>La anatomía se aprende como un idioma muerto: de memoria, en latín y con las manos. Cada lámina parece un dibujo hasta que un día se vuelve un cuerpo, y desde ese día ya no se mira igual.</p>
+            <p class="nota-margen">doce pares de costillas, no te olvides</p>
+          </div>
+          <button class="cerrar" type="button" data-cerrar>Cerrar</button>
+        </div>
+      </dialog>
+
+      <dialog class="lamina-abierta" id="ficha-ojo" aria-labelledby="fo-t">
+        <div class="lamina-abierta__papel">
+          <img class="lamina-abierta__img lamina-abierta__img--ojo" src="img/ojo.webp" alt="Ilustración realista de un globo ocular con sus vasos sanguíneos">
+          <div class="lamina-abierta__texto">
+            <p class="lamina-abierta__num">Ficha II</p>
+            <h3 id="fo-t">El ojo</h3>
+            <p class="lamina-abierta__entrada">Es el único lugar del cuerpo donde se ven vasos y nervio sin cortar nada.</p>
+            <p>En el fondo de ojo se lee la presión arterial, la diabetes y a veces hasta lo que pasa dentro del cráneo. Mirar bien es el primer diagnóstico.</p>
+            <p class="nota-margen">la retina no miente</p>
+          </div>
+          <button class="cerrar" type="button" data-cerrar>Cerrar</button>
+        </div>
+      </dialog>
+
+      <dialog class="lamina-abierta" id="ficha-instrumental" aria-labelledby="fi-t">
+        <div class="lamina-abierta__papel">
+          <div class="lamina-abierta__img lamina-abierta__img--instrumental" role="img" aria-label="Grabados de un bisturí, una sierra de arco, un trépano y una pinza antiguos">
+            <img src="img/bisturi.svg" alt=""><img src="img/trepano.svg" alt=""><img src="img/pinza.svg" alt=""><img src="img/sierra.svg" alt="">
+          </div>
+          <div class="lamina-abierta__texto">
+            <p class="lamina-abierta__num">Ficha III</p>
+            <h3 id="fi-t">Instrumental</h3>
+            <p class="lamina-abierta__entrada">Hasta que el éter llegó al quirófano, operar era una carrera contra el dolor.</p>
+            <p>Bisturíes con mango de ébano, sierras de arco y trépanos de acero: piezas de una belleza extraña, hechas para un oficio brutal. El instrumental cambió, el pulso que lo sostiene sigue siendo el mismo.</p>
+            <p class="nota-margen">16 de octubre de 1846, el éter</p>
+          </div>
+          <button class="cerrar" type="button" data-cerrar>Cerrar</button>
+        </div>
+      </dialog>
+    </section>
   </main>
 </body>
 </html>

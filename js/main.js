@@ -21,3 +21,34 @@ escena.addEventListener('pointermove', (e) => {
   escena.style.setProperty('--x', `${e.clientX}px`);
   escena.style.setProperty('--y', `${e.clientY}px`);
 });
+
+// Medicina: las fichas se adelantan y ocupan la pantalla
+const conTransicion = (cambio) =>
+  document.startViewTransition && !quieto
+    ? document.startViewTransition(cambio).finished
+    : (cambio(), Promise.resolve());
+
+for (const ficha of document.querySelectorAll('[data-ficha]')) {
+  const dialogo = document.getElementById(`ficha-${ficha.dataset.ficha}`);
+  const papel = dialogo.querySelector('.lamina-abierta__papel');
+  const abrir = () => {
+    ficha.style.viewTransitionName = 'ficha';
+    conTransicion(() => {
+      ficha.style.viewTransitionName = '';
+      papel.style.viewTransitionName = 'ficha';
+      dialogo.showModal();
+    }).then(() => { papel.style.viewTransitionName = ''; });
+  };
+  const cerrar = () => {
+    papel.style.viewTransitionName = 'ficha';
+    conTransicion(() => {
+      papel.style.viewTransitionName = '';
+      dialogo.close();
+      ficha.style.viewTransitionName = 'ficha';
+    }).then(() => { ficha.style.viewTransitionName = ''; });
+  };
+  ficha.addEventListener('click', abrir);
+  dialogo.querySelector('[data-cerrar]').addEventListener('click', cerrar);
+  dialogo.addEventListener('cancel', (e) => { e.preventDefault(); cerrar(); });
+  dialogo.addEventListener('click', (e) => { if (e.target === dialogo) cerrar(); });
+}
