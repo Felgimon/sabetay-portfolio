@@ -1,0 +1,138 @@
+---
+// Medicina: láminas anatómicas que se desenfocan al bajar y tres fichas que se adelantan.
+import { Image } from 'astro:assets';
+import Encabezado from './Encabezado.astro';
+import Ficha from './Ficha.astro';
+import esqueleto from '../assets/esqueleto.png';
+import ojo from '../assets/deco/ojo-anatomico.svg';
+import bisturi from '../assets/deco/bisturi.svg';
+import sierra from '../assets/deco/sierra.svg';
+import trepano from '../assets/deco/trepano.svg';
+import pinza from '../assets/deco/pinza.svg';
+---
+
+<section class="medicina" id="medicina" aria-labelledby="t-medicina">
+  <div class="medicina__fondo" aria-hidden="true">
+    <Image class="lamina lamina--esqueleto" src={esqueleto} widths={[564, 1128]} sizes="(width >= 761px) 47vh, 89vw" alt="" />
+    <img class="lamina lamina--ojo" src={ojo.src} alt="" />
+    <img class="lamina lamina--bisturi" src={bisturi.src} alt="" />
+    <img class="lamina lamina--sierra" src={sierra.src} alt="" />
+    <img class="lamina lamina--trepano" src={trepano.src} alt="" />
+    <img class="lamina lamina--pinza" src={pinza.src} alt="" />
+  </div>
+
+  <div class="medicina__contenido envoltura">
+    <Encabezado numeral="I" titulo="Medicina" id="t-medicina" bajada="Facultad de Medicina, Universidad de Buenos Aires" />
+    <p class="entrada">Estudio el cuerpo como quien lee un libro antiguo: con paciencia, con lupa y sin saltear páginas.</p>
+
+    <div class="fichas">
+      <span class="sutura" aria-hidden="true"></span>
+      <p class="fichas__pista">Tocá una ficha para acercarla</p>
+
+      <Ficha id="anatomia" n={1} num="I" titulo="Anatomía" linea="Doscientos seis huesos y ningún atajo."
+        entrada="Doscientos seis huesos y ningún atajo." nota="doce pares de costillas, no te olvides">
+        <Image slot="lamina" class="tinta-oscura" src={esqueleto} widths={[564, 1128]} sizes="(width >= 761px) 401px, 81vw" alt="Grabado antiguo de una caja torácica, columna y pelvis" />
+        <p>La anatomía se aprende como un idioma muerto: de memoria, en latín y con las manos. Cada lámina parece un dibujo hasta que un día se vuelve un cuerpo, y desde ese día ya no se mira igual.</p>
+      </Ficha>
+
+      <Ficha id="ojo" n={2} num="II" titulo="El ojo" linea="Deja ver adentro del cuerpo sin abrir nada."
+        entrada="Es el único lugar del cuerpo donde se ven vasos y nervio sin cortar nada." nota="la retina no miente">
+        <img slot="lamina" src={ojo.src} alt="Ilustración de un globo ocular con sus vasos sanguíneos y el iris verde" />
+        <p>En el fondo de ojo se lee la presión arterial, la diabetes y a veces hasta lo que pasa dentro del cráneo. Mirar bien es el primer diagnóstico.</p>
+      </Ficha>
+
+      <Ficha id="instrumental" n={3} num="III" titulo="Instrumental" linea="Herramientas hermosas para un oficio brutal."
+        entrada="Hasta que el éter llegó al quirófano, operar era una carrera contra el dolor." nota="16 de octubre de 1846, el éter">
+        <div slot="lamina" class="instrumental tinta-oscura" role="img" aria-label="Grabados de un bisturí, un trépano, una pinza y una sierra de arco antiguos">
+          <img src={bisturi.src} alt="" /><img src={trepano.src} alt="" /><img src={pinza.src} alt="" /><img src={sierra.src} alt="" />
+        </div>
+        <p>Bisturíes con mango de ébano, sierras de arco y trépanos de acero: piezas de una belleza extraña, hechas para un oficio brutal. El instrumental cambió, el pulso que lo sostiene sigue siendo el mismo.</p>
+      </Ficha>
+    </div>
+  </div>
+</section>
+
+<style>
+  .medicina {
+    position: relative;
+    display: grid;
+    overflow: clip;
+    background: linear-gradient(#0b0b0f, #0e0b10 41%, #0b0b0f);
+    view-timeline: --medicina block;
+  }
+  .medicina__fondo, .medicina__contenido { grid-area: 1 / 1; }
+
+  .medicina__fondo {
+    position: sticky; top: 0;
+    height: 100vh; height: 100svh;
+    align-self: start;
+    pointer-events: none;
+  }
+  .lamina { position: absolute; max-width: none; }
+  .lamina--esqueleto { height: 89svh; width: auto; right: -21vw; top: 7svh; opacity: .43; --v: 9; }
+  .lamina--ojo { width: 51vw; left: -11vw; bottom: 3svh; opacity: .81; --v: 17; }
+  .lamina--bisturi { height: 45svh; width: auto; left: 61vw; top: 3svh; rotate: 27deg; opacity: .51; --v: 13; }
+  .lamina--sierra { width: 61vw; left: 11vw; bottom: 3svh; rotate: -9deg; opacity: .37; --v: 5; }
+  .lamina--trepano { height: 33svh; width: auto; right: 5vw; bottom: 11svh; rotate: 15deg; opacity: .41; --v: 11; }
+  .lamina--pinza { height: 37svh; width: auto; left: 3vw; top: 7svh; rotate: -21deg; opacity: .33; --v: 7; }
+  @media (width >= 761px) {
+    .lamina--esqueleto { right: 3vw; }
+    .lamina--ojo { width: 23vw; left: 3vw; bottom: 3svh; }
+    .lamina--sierra { width: 33vw; left: 33vw; }
+  }
+
+  .medicina__contenido {
+    position: relative; z-index: 2;
+    width: 100%;
+    padding-block: 141px 171px;
+  }
+  @media (width >= 1101px) { .medicina__contenido { padding-block: 171px 231px; } }
+  .entrada { margin-top: 41px; text-shadow: 0 0 17px var(--noche), 0 0 7px var(--noche); }
+
+  .fichas {
+    position: relative;
+    display: grid;
+    gap: 67px;
+    margin-top: 107px;
+    padding-left: 31px;
+  }
+  @media (width >= 761px) { .fichas { gap: 31svh; margin-top: 21svh; padding-left: 0; } }
+
+  /* hilo de sutura que cose las tres fichas */
+  .sutura {
+    position: absolute; left: 7px; top: -41px; bottom: 0;
+    width: 17px;
+    background:
+      linear-gradient(var(--carmesi), var(--carmesi)) center / 1px 100% no-repeat,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='27'%3E%3Cpath d='M3 7 L14 17 M14 7 L3 17' stroke='%23b3202b' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center top / 17px 27px repeat-y;
+    opacity: .85;
+  }
+  @media (width >= 761px) { .sutura { left: 50%; } }
+
+  .fichas__pista {
+    font: 500 17px/23px var(--texto);
+    font-variant-caps: all-small-caps;
+    letter-spacing: 3px;
+    color: var(--plata-oscura);
+    text-shadow: 0 0 9px var(--noche);
+  }
+  @media (width >= 761px) { .fichas__pista { margin-left: 53%; } }
+
+  /* grabados claros pasados a tinta oscura para el pergamino */
+  .tinta-oscura { filter: invert(1) sepia(.41) contrast(1.21); }
+  .instrumental { display: flex; align-items: flex-end; justify-content: center; gap: 13px; flex-wrap: wrap; }
+  .instrumental img { height: 201px; width: auto; }
+  .instrumental img:last-child { height: auto; width: 100%; }
+
+  /* al bajar, las láminas se desenfocan y pierden el color; la sutura se cose sola */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .lamina { animation: desvanecer linear both; animation-timeline: --medicina; animation-range: contain 0% contain 100%; }
+      @keyframes desvanecer {
+        to { filter: blur(11px) saturate(.07) brightness(.67); translate: 0 calc(var(--v, 7) * -1svh); }
+      }
+      .sutura { animation: coser linear both; animation-timeline: --medicina; animation-range: contain 0% contain 71%; }
+      @keyframes coser { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+    }
+  }
+</style>

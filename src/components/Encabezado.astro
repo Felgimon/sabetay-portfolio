@@ -1,0 +1,17 @@
+---
+// Encabezado de cada sección: numeral romano en su etiqueta, título y bajada opcional.
+interface Props {
+  numeral: string;
+  titulo: string;
+  id: string;
+  bajada?: string;
+  class?: string;
+}
+const { numeral, titulo, id, bajada, class: clase } = Astro.props;
+---
+
+<header class:list={['encabezado', clase]}>
+  <p class="numeral">{numeral}</p>
+  <h2 class="titulo" id={id}>{titulo}</h2>
+  {bajada && <p class="bajada">{bajada}</p>}
+</header>
