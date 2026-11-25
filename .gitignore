@@ -14,3 +14,6 @@ crash.log
 
 # For built boxes
 *.box
+
+# Configuración local de vista previa
+.claude/
