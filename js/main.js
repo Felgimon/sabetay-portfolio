@@ -73,3 +73,17 @@ const lector = new IntersectionObserver((vistas) => {
   }
 }, { threshold: 0.41 });
 document.querySelectorAll('.cita').forEach((cita) => lector.observe(cita));
+
+// Música: cada vinilo carga su playlist de Spotify recién cuando se elige
+const tocadiscos = document.querySelector('.tocadiscos');
+const vinilos = document.querySelectorAll('.vinilo');
+for (const vinilo of vinilos) {
+  vinilo.addEventListener('click', () => {
+    vinilos.forEach((otro) => otro.setAttribute('aria-pressed', String(otro === vinilo)));
+    const reproductor = document.createElement('iframe');
+    reproductor.src = `https://open.spotify.com/embed/playlist/${vinilo.dataset.lista}?utm_source=generator&theme=0`;
+    reproductor.title = `Playlist ${vinilo.dataset.nombre} en Spotify`;
+    reproductor.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+    tocadiscos.replaceChildren(reproductor);
+  });
+}
