@@ -615,3 +615,147 @@ a:hover { text-decoration-color: var(--sangre); color: var(--plata-clara); }
     @keyframes coser { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
   }
 }
+
+/* ───────────── II · Literatura ───────────── */
+
+.literatura {
+  position: relative;
+  padding-block: 141px 171px;
+  overflow: clip;
+  background: linear-gradient(#0b0b0f, #110a0e 51%, #0b0b0f);
+}
+.literatura__encaje {
+  position: absolute; inset: 0;
+  background: url(../img/encaje.webp) center / cover no-repeat;
+  opacity: .19;
+  mask-image: linear-gradient(transparent, #000 13%, #000 47%, transparent 81%);
+}
+
+.literatura__cabecera {
+  position: relative;
+  display: grid; gap: 41px; align-items: end;
+}
+@media (width >= 761px) { .literatura__cabecera { grid-template-columns: auto 1fr; gap: 67px; } }
+
+.naturaleza-muerta { position: relative; width: 291px; height: 401px; margin-inline: auto; }
+@media (width >= 1101px) { .naturaleza-muerta { width: 341px; height: 471px; } }
+.naturaleza-muerta__libros {
+  position: absolute; left: 0; bottom: 0;
+  width: 77%;
+  transform: scaleX(-1);
+  mask-image: linear-gradient(to right, transparent, #000 15%);
+  filter: sepia(.27) brightness(.87) contrast(1.07) drop-shadow(0 17px 27px rgb(0 0 0 / .81));
+}
+.naturaleza-muerta__tintero {
+  position: absolute; right: -21%; bottom: -1%;
+  width: 71%;
+  filter: drop-shadow(0 13px 17px rgb(0 0 0 / .81));
+}
+
+.literatura__cuerpo { margin-top: 67px; max-width: 631px; }
+@media (width >= 761px) { .literatura__cuerpo { margin: 87px 0 0 auto; } }
+.literatura__texto {
+  font: 25px/37px var(--texto);
+  color: var(--plata-clara);
+  text-wrap: pretty;
+}
+@media (width >= 1101px) { .literatura__texto { font-size: 31px; line-height: 45px; } }
+.literatura__texto::first-letter {
+  float: left;
+  margin: 7px 11px 0 0;
+  font: 103px/77px var(--gotica);
+  color: var(--sangre);
+}
+
+/* Botón base: etiqueta del moodboard con su sello de lacre */
+.boton {
+  position: relative;
+  display: inline-flex; align-items: center;
+  min-height: 61px;
+  margin-top: 41px;
+  padding: 13px 33px 13px 79px;
+  background: url(../img/etiqueta-larga.webp) center / 100% 100% no-repeat;
+  color: var(--tinta);
+  font: 13px/19px var(--versalitas); letter-spacing: 1px;
+  white-space: nowrap;
+  text-decoration: none;
+  filter: drop-shadow(0 11px 17px rgb(0 0 0 / .71));
+  transition: translate .4s, filter .4s;
+}
+@media (width >= 761px) { .boton { min-height: 67px; padding: 13px 57px 13px 91px; font-size: 17px; line-height: 23px; letter-spacing: 3px; } }
+.boton:hover { color: var(--carmesi); translate: 0 -3px; filter: drop-shadow(0 17px 21px rgb(0 0 0 / .81)); }
+.boton__sello {
+  position: absolute; left: -11px; top: 50%;
+  width: 77px; translate: 0 -50%;
+  rotate: -11deg;
+  filter: drop-shadow(0 5px 7px rgb(0 0 0 / .61));
+  transition: rotate .6s cubic-bezier(.2, .7, .2, 1);
+}
+@media (width >= 761px) { .boton__sello { width: 87px; } }
+.boton:hover .boton__sello { rotate: 7deg; }
+
+.citas {
+  display: grid; gap: 87px;
+  margin-top: 141px;
+}
+@media (width >= 761px) {
+  .citas { grid-template-columns: 1fr 1fr; gap: 107px 67px; margin-top: 171px; }
+  .cita--2, .cita--4 { translate: 0 107px; }
+}
+
+.cita {
+  position: relative;
+  align-self: start;
+  padding: 53px 41px 41px;
+  background: linear-gradient(160deg, #17101a, #0e0b10);
+  border: 1px solid rgb(192 192 192 / .41);
+  outline: 1px solid rgb(192 192 192 / .19);
+  outline-offset: -11px;
+  box-shadow: 0 27px 61px rgb(0 0 0 / .61);
+}
+@media (width >= 1101px) { .cita { padding: 67px 57px 53px; } }
+.cita::before, .cita::after {
+  content: '✦';
+  position: absolute;
+  font: 15px/15px var(--texto);
+  color: var(--plata);
+}
+.cita::before { top: -9px; left: 21px; }
+.cita::after { bottom: -9px; right: 21px; }
+.cita--1 { rotate: -1deg; }
+.cita--3 { rotate: 1deg; }
+
+.cita blockquote p {
+  position: relative;
+  font: 39px/45px var(--mano);
+  color: var(--plata-clara);
+  text-wrap: pretty;
+}
+@media (width >= 1101px) { .cita blockquote p { font-size: 47px; line-height: 51px; } }
+
+.cita figcaption { margin-top: 27px; display: grid; gap: 3px; }
+.cita cite { font: italic 21px/27px var(--texto); color: var(--plata-clara); }
+.cita figcaption span { font: 13px/19px var(--versalitas); letter-spacing: 3px; color: var(--plata-oscura); }
+.cita .nota-margen { position: absolute; right: 17px; top: -31px; }
+
+.cita__sticker {
+  position: absolute; right: -17px; bottom: -41px;
+  width: 121px; rotate: 13deg;
+  filter: drop-shadow(0 9px 13px rgb(0 0 0 / .71));
+}
+@media (width >= 1101px) { .cita__sticker { width: 151px; right: -41px; } }
+.cita__poe {
+  position: absolute; right: 7px; bottom: 7px;
+  height: 71%; width: auto;
+  opacity: .11;
+  pointer-events: none;
+}
+
+/* Tinta fresca: cada palabra aparece roja y se seca en plata */
+.palabra { color: transparent; }
+.escrita .palabra { animation: tinta 1.9s var(--d) forwards; }
+@keyframes tinta {
+  0% { color: transparent; }
+  17% { color: #b3202b; text-shadow: 0 0 5px rgb(179 32 43 / .41); }
+  100% { color: var(--plata-clara); text-shadow: none; }
+}

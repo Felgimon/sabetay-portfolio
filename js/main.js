@@ -52,3 +52,24 @@ for (const ficha of document.querySelectorAll('[data-ficha]')) {
   dialogo.addEventListener('cancel', (e) => { e.preventDefault(); cerrar(); });
   dialogo.addEventListener('click', (e) => { if (e.target === dialogo) cerrar(); });
 }
+
+// Literatura: las citas se escriben con tinta fresca al aparecer
+for (const p of document.querySelectorAll('.cita blockquote p')) {
+  const palabras = p.textContent.trim().split(/\s+/);
+  p.textContent = '';
+  palabras.forEach((texto, i) => {
+    const palabra = document.createElement('span');
+    palabra.className = 'palabra';
+    palabra.style.setProperty('--d', `${(i * 0.071).toFixed(3)}s`);
+    palabra.textContent = texto;
+    p.append(palabra, ' ');
+  });
+}
+const lector = new IntersectionObserver((vistas) => {
+  for (const vista of vistas) {
+    if (!vista.isIntersecting) continue;
+    vista.target.classList.add('escrita');
+    lector.unobserve(vista.target);
+  }
+}, { threshold: 0.41 });
+document.querySelectorAll('.cita').forEach((cita) => lector.observe(cita));
