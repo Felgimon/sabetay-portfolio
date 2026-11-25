@@ -1175,3 +1175,19 @@ a:hover { text-decoration-color: var(--sangre); color: var(--plata-clara); }
   color: var(--plata-clara);
 }
 .colofon__firma span { display: block; margin-top: 7px; font: 13px/19px var(--versalitas); letter-spacing: 3px; color: var(--plata-oscura); }
+
+/* ───────────── Accesibilidad ───────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .grano { display: none; }
+}
+
+@media print {
+  .palabra { color: inherit; }
+  .grano, .marcapaginas { display: none; }
+}
