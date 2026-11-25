@@ -1,0 +1,75 @@
+---
+// Cinta de 35 mm con fotogramas de sus películas favoritas: corre de costado al bajar
+// y cada cuadro recupera el color al pasar por encima.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props {
+  peliculas: { titulo: string; anio?: string; imagen: ImageMetadata; alt: string }[];
+}
+const { peliculas } = Astro.props;
+---
+
+<div class="cinta-cine">
+  <ol class="pelicula">
+    {peliculas.map((p) => (
+      <li class="cuadro">
+        <Image class="cuadro__foto" src={p.imagen} widths={[441, 882]} sizes="(width >= 761px) 441px, 341px" alt={p.alt} />
+        <p class="cuadro__titulo">{p.titulo}{p.anio && <span>{p.anio}</span>}</p>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .cinta-cine { margin-top: 53px; overflow-x: auto; scrollbar-width: none; }
+  .pelicula {
+    display: flex;
+    width: max-content;
+    padding: 41px 7px;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 13px, rgb(201 210 221 / .41) 13px 27px, transparent 27px 37px) 0 11px / 100% 15px no-repeat,
+      repeating-linear-gradient(90deg, transparent 0 13px, rgb(201 210 221 / .41) 13px 27px, transparent 27px 37px) 0 calc(100% - 11px) / 100% 15px no-repeat,
+      #050508;
+  }
+  .cuadro {
+    position: relative;
+    width: 341px; aspect-ratio: 16 / 10;
+    margin-inline: 7px;
+    overflow: clip;
+    background: #0b0d13;
+    border: 1px solid rgb(201 210 221 / .17);
+  }
+  @media (width >= 761px) { .cuadro { width: 441px; } }
+  .cuadro__foto {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.13) brightness(.83) sepia(.21) hue-rotate(181deg);
+    scale: 1.03;
+    transition: filter .9s, scale 1.3s cubic-bezier(.2, .7, .2, 1);
+  }
+  .cuadro:hover .cuadro__foto { filter: none; scale: 1.07; }
+  .cuadro::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(transparent 45%, rgb(5 6 10 / .87));
+    box-shadow: inset 0 0 41px rgb(0 0 0 / .71);
+    pointer-events: none;
+  }
+  .cuadro__titulo {
+    position: absolute; z-index: 1; left: 21px; right: 21px; bottom: 15px;
+    display: flex; align-items: baseline; gap: 11px;
+    font: 700 31px/33px var(--titulo);
+    color: #eef2f6;
+    text-shadow: 0 3px 13px #000;
+  }
+  @media (width >= 761px) { .cuadro__titulo { font-size: 37px; line-height: 39px; } }
+  .cuadro__titulo span { font: italic 500 19px/23px var(--texto); color: #c9d2dd; }
+
+  /* la cinta corre de costado con el scroll */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .cinta-cine { overflow: clip; }
+      .pelicula { animation: rodar linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+      @keyframes rodar { from { translate: 9vw 0; } to { translate: calc(-100% + 91vw) 0; } }
+    }
+  }
+</style>

@@ -1,9 +1,43 @@
 ---
 // Música y cine: espiral hipnótica, los ojos de Siouxsie, sus playlists en vinilo,
 // discos favoritos, películas de terror en cinta de cine y lo que vio de chica.
+import { Image } from 'astro:assets';
 import Encabezado from './Encabezado.astro';
 import OjosSiouxsie from './OjosSiouxsie.astro';
+import Vinilo from './Vinilo.astro';
+import CintaDeCine from './CintaDeCine.astro';
+import Camafeo from './Camafeo.astro';
 import espiral from '../assets/deco/espiral.svg';
+import literatura from '../assets/playlists/literatura-gotica.jpg';
+import postpunk from '../assets/playlists/post-punk.jpg';
+import bomba from '../assets/playlists/bomba.jpg';
+import punto from '../assets/playlists/punto.jpg';
+import sisters from '../assets/discos/first-and-last-and-always.jpg';
+import emperor from '../assets/discos/in-the-nightside-eclipse.jpg';
+import saw from '../assets/cine/saw.jpg';
+import conjuro from '../assets/cine/el-conjuro.jpg';
+import terrifier from '../assets/cine/terrifier.jpg';
+import autopsia from '../assets/cine/autopsia.jpg';
+import dracula from '../assets/cine/dracula.jpg';
+import coraline from '../assets/infancia/coraline-luna.jpg';
+import gato from '../assets/gato.png';
+import novia from '../assets/infancia/cadaver-de-la-novia.jpg';
+import hollow from '../assets/infancia/sleepy-hollow.jpg';
+
+const playlists = [
+  { lista: '64O0pS2JCUIpAnDsELHZu8', nombre: 'Literatura gótica', portada: literatura },
+  { lista: '0mZhAmFPIlKI24uDIlHN3f', nombre: 'Post punk', portada: postpunk },
+  { lista: '5NS9nq8JpYbOkuDi3juioz', nombre: 'Rock y metal', portada: bomba },
+  { lista: '6bIGsc2keVZaDTNfWqn6dm', nombre: 'Metal extremo', portada: punto },
+];
+
+const peliculas = [
+  { titulo: 'Saw', imagen: saw, alt: 'Fotograma de Saw: una mujer con la trampa de oso invertida en la cabeza' },
+  { titulo: 'El conjuro', imagen: conjuro, alt: 'Fotograma de El conjuro: la casa entre la niebla y el árbol de la horca' },
+  { titulo: 'Terrifier', imagen: terrifier, alt: 'Fotograma de Terrifier: Art el payaso asomando de la oscuridad' },
+  { titulo: 'Autopsia', imagen: autopsia, alt: 'Fotograma de La autopsia de Jane Doe: el rostro pálido de Jane Doe' },
+  { titulo: 'Drácula de Bram Stoker', anio: '1992', imagen: dracula, alt: 'Fotograma de Drácula de Bram Stoker: el conde con un farol' },
+];
 ---
 
 <section class="musica" id="musica" aria-labelledby="t-musica" style={`--espiral:url("${espiral.src}")`}>
@@ -14,6 +48,49 @@ import espiral from '../assets/deco/espiral.svg';
   </div>
 
   <OjosSiouxsie />
+
+  <div class="envoltura">
+    <div class="bloque">
+      <h3 class="subtitulo">Mis playlists</h3>
+      <ol class="vinilos">
+        {playlists.map((p) => <Vinilo {...p} />)}
+      </ol>
+      <div class="tocadiscos" aria-live="polite">
+        <p class="tocadiscos__espera">Elegí un disco y suena acá.</p>
+      </div>
+      <p class="generos">Música gótica, darkwave, post punk, bandas sonoras oscuras, black metal, thrash metal, death metal.</p>
+    </div>
+
+    <div class="bloque">
+      <h3 class="subtitulo">Discos favoritos</h3>
+      <div class="tapas">
+        <figure class="tapa tapa--roja">
+          <Image src={sisters} widths={[361, 722]} sizes="(width >= 761px) 361px, 91vw" alt="Tapa roja de First and Last and Always" />
+          <figcaption><span>The Sisters of Mercy</span>First and Last and Always</figcaption>
+        </figure>
+        <figure class="tapa tapa--violeta">
+          <Image src={emperor} widths={[361, 600]} sizes="(width >= 761px) 361px, 91vw" alt="Tapa violeta de In the Nightside Eclipse" />
+          <figcaption><span>Emperor</span>In the Nightside Eclipse</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="bloque">
+    <div class="envoltura"><h3 class="subtitulo">Mis películas favoritas</h3></div>
+    <CintaDeCine peliculas={peliculas} />
+  </div>
+
+  <div class="envoltura">
+    <div class="bloque infancia">
+      <h3 class="subtitulo">Con lo que crecí</h3>
+      <div class="camafeos">
+        <Camafeo imagen={coraline} frente={gato} foco="50% 47%" titulo="Coraline" alt="El gato negro de Coraline frente a la luna con ojos de botón" />
+        <Camafeo imagen={novia} titulo="El cadáver de la novia" alt="Victor y Emily tomados de la mano frente a la luna llena" />
+        <Camafeo imagen={hollow} foco="41% 50%" titulo="Sleepy Hollow" alt="El Jinete sin Cabeza recortado contra la luna" />
+      </div>
+    </div>
+  </div>
 </section>
 
 <style>
@@ -60,6 +137,57 @@ import espiral from '../assets/deco/espiral.svg';
     text-shadow: 0 0 7px var(--noche), 0 0 17px var(--noche);
   }
   .musica :global(.numeral) { filter: grayscale(1) brightness(1.1); }
+
+  .bloque { margin-top: 171px; }
+  .subtitulo { display: block; }
+
+  .vinilos {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 41px 21px;
+    margin-top: 53px;
+  }
+  @media (width >= 761px) { .vinilos { grid-template-columns: repeat(4, 1fr); gap: 41px; } }
+
+  .tocadiscos {
+    display: grid; place-items: center;
+    min-height: 153px;
+    margin-top: 53px;
+    border: 1px solid rgb(201 210 221 / .29);
+    outline: 1px solid rgb(201 210 221 / .11); outline-offset: 7px;
+    background: rgb(5 7 12 / .61);
+  }
+  .tocadiscos :global(iframe) { display: block; width: 100%; height: 353px; border: 0; filter: grayscale(1) contrast(1.05); }
+  .tocadiscos__espera { font: 700 29px/35px var(--titulo); color: #a7b1bf; padding: 41px 21px; text-align: center; }
+
+  .generos {
+    margin: 67px auto 0;
+    max-width: 41ch;
+    font: italic 500 23px/35px var(--texto);
+    text-align: center;
+    color: #b5bfcc;
+    text-wrap: balance;
+  }
+
+  .tapas { display: flex; flex-wrap: wrap; justify-content: center; gap: 67px; margin-top: 53px; }
+  .tapa { width: min(361px, 100%); }
+  .tapa :global(img) {
+    width: 100%;
+    box-shadow: 0 27px 53px rgb(0 0 0 / .81), 0 0 0 1px rgb(255 255 255 / .07);
+    transition: rotate .7s cubic-bezier(.2, .7, .2, 1), scale .7s;
+  }
+  .tapa--roja :global(img) { rotate: -3deg; }
+  .tapa--violeta :global(img) { rotate: 2deg; }
+  @media (width >= 761px) { .tapa--violeta { margin-top: 87px; } }
+  .tapa:hover :global(img) { rotate: 0deg; scale: 1.03; }
+  .tapa figcaption { margin-top: 27px; font: italic 500 23px/29px var(--texto); color: #e1e7ee; }
+  .tapa figcaption span {
+    display: block;
+    font: 700 23px/27px var(--titulo); font-style: normal;
+    color: #b5bfcc;
+  }
+
+  .infancia { padding-bottom: 171px; }
+  .camafeos { display: grid; gap: 53px; margin-top: 67px; justify-items: center; }
+  @media (width >= 761px) { .camafeos { grid-template-columns: repeat(3, 1fr); gap: 41px; } }
 
   /* la espiral gira con el scroll */
   @supports (animation-timeline: view()) {
